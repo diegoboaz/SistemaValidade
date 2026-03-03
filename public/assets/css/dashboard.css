@@ -1,0 +1,274 @@
+/* =========================
+   DESIGN TOKENS
+========================= */
+:root {
+    --bg: #f4f6fb;
+    --sidebar: #111827;
+    --card: #ffffff;
+    --card-hover: #f9fafb;
+    --text: #111827;
+    --subtext: #6b7280;
+    --primary: #2563eb;
+    --danger: #dc2626;
+    --warning: #f59e0b;
+    --success: #16a34a;
+
+    --radius: 14px;
+    --transition: all .25s ease;
+}
+
+/* DARK MODE */
+body.dark {
+    --bg: #0b1220;
+    --sidebar: #0f172a;
+    --card: #1e293b;
+    --card-hover: #243144;
+    --text: #f1f5f9;
+    --subtext: #94a3b8;
+    --primary: #3b82f6;
+}
+
+/* =========================
+   RESET
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: var(--transition);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* =========================
+   LAYOUT
+========================= */
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+.sidebar {
+    width: 260px;
+    background: var(--sidebar);
+    color: #fff;
+    padding: 35px 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: .5px;
+    margin-bottom: 40px;
+}
+
+.sidebar nav a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 8px;
+    transition: var(--transition);
+}
+
+.sidebar nav a:hover {
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+}
+
+/* =========================
+   MAIN
+========================= */
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================
+   TOPBAR
+========================= */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 35px;
+    background: var(--card);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.topbar h1 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.topbar select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    background: var(--card);
+    color: var(--text);
+    outline: none;
+    transition: var(--transition);
+}
+
+.topbar select:focus {
+    border-color: var(--primary);
+}
+
+#toggleTheme {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+#toggleTheme:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
+}
+
+/* =========================
+   CONTENT
+========================= */
+.content {
+    padding: 35px;
+}
+
+/* =========================
+   CARDS KPI
+========================= */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 28px;
+    margin-bottom: 45px;
+}
+
+.card {
+    background: var(--card);
+    padding: 28px;
+    border-radius: var(--radius);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+    border-left: 6px solid var(--primary);
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    background: var(--card-hover);
+}
+
+.card h3 {
+    font-size: 12px;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    color: var(--subtext);
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.card.danger {
+    border-left-color: var(--danger);
+}
+
+.card.warning {
+    border-left-color: var(--warning);
+}
+
+.card.success {
+    border-left-color: var(--success);
+}
+
+/* =========================
+   GRÁFICOS
+========================= */
+.graficos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+    gap: 35px;
+}
+
+.grafico-box {
+    background: var(--card);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+    transition: var(--transition);
+}
+
+.grafico-box:hover {
+    transform: translateY(-3px);
+}
+
+.grafico-box h2 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--subtext);
+    text-transform: uppercase;
+    letter-spacing: .6px;
+}
+
+.grafico-box canvas {
+    width: 100% !important;
+    height: 340px !important;
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+@media (max-width: 1024px) {
+    .graficos {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .sidebar {
+        display: none;
+    }
+
+    .topbar {
+        padding: 18px;
+    }
+
+    .content {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 900px) {
+    .sidebar {
+        display: none;
+    }
+
+    .topbar {
+        padding: 18px;
+    }
+
+    .content {
+        padding: 20px;
+    }
+}
